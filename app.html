@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowTask | My Tasks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <header class="app-header">
+        <a href="index.html" class="app-logo">
+            <span class="logo-icon">✓</span>
+            <span>Flow<span>Task</span></span>
+        </a>
+        <a href="index.html" class="back-link">← Back to Home</a>
+    </header>
+
+    <main class="app-container">
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">MY WORKSPACE</p>
+                <h1>Good morning, Ak 👋</h1>
+                <p>Organize your day and turn every task into progress.</p>
+            </div>
+            <div class="today-date" id="todayDate"></div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card"><span>Total Tasks</span><strong id="totalCount">0</strong></article>
+            <article class="stat-card"><span>Pending</span><strong id="pendingCount">0</strong></article>
+            <article class="stat-card"><span>Completed</span><strong id="completedCount">0</strong></article>
+            <article class="stat-card"><span>Progress</span><strong id="progressCount">0%</strong></article>
+        </section>
+
+        <section class="add-task-card">
+            <div class="section-heading">
+                <p class="eyebrow">QUICK ADD</p>
+                <h2>What needs to be done?</h2>
+            </div>
+
+            <form id="taskForm">
+                <div class="main-input">
+                    <input type="text" id="taskInput" placeholder="Enter your task..." maxlength="100" autocomplete="off" required>
+                    <button type="submit">Add Task <span>＋</span></button>
+                </div>
+
+                <div class="task-options">
+                    <label>Due Date<input type="date" id="taskDate"></label>
+                    <label>Due Time<input type="time" id="taskTime"></label>
+                    <label>Priority
+                        <select id="taskPriority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </label>
+                </div>
+            </form>
+        </section>
+
+        <section class="task-area">
+            <article class="task-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Pending Tasks</h2>
+                        <p>Tasks waiting to be completed</p>
+                    </div>
+                    <span class="count-badge" id="pendingBadge">0</span>
+                </div>
+                <div class="task-list" id="pendingList"></div>
+                <div class="empty-state" id="pendingEmpty">
+                    <span>✓</span>
+                    <h3>No pending tasks</h3>
+                    <p>Add a new task to start planning your day.</p>
+                </div>
+            </article>
+
+            <article class="task-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Completed Tasks</h2>
+                        <p>Your finished tasks appear here</p>
+                    </div>
+                    <span class="count-badge completed-badge" id="completedBadge">0</span>
+                </div>
+                <div class="task-list" id="completedList"></div>
+                <div class="empty-state" id="completedEmpty">
+                    <span>★</span>
+                    <h3>Nothing completed yet</h3>
+                    <p>Complete a pending task and it will move here.</p>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
